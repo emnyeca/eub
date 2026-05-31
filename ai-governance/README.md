@@ -10,3 +10,7 @@ EUB is not only a hardware/software development series, but also an experiment i
 The primary document is:
 
 - `AI_WORKING_CHARTER.md`
+
+Operational policy document:
+
+- `AI-WORKING-POLICY.md`
