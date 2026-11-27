@@ -10,3 +10,5 @@ EUB is Emnyeca's Utility Build Series: a collection of custom hardware, software
 
 ## Contribution
 Issues and PRs are welcome
+
+製品の利用・公開・運営に関する共通方針は [PRODUCT-POLICY.md](PRODUCT-POLICY.md) を参照してください。
