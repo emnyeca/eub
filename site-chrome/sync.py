@@ -5,7 +5,7 @@ fetching anything from emnyeca.com. A page asks for a part with a marker pair; t
 between them and leaves everything else alone:
 
     <!--emn:bar product=seno mode=app--> ... <!--/emn:bar-->
-    <!--emn:foot product=seno extra="Licenses|../licenses/"--> ... <!--/emn:foot-->
+    <!--emn:foot product=seno extra="Licenses|../licenses/" [mode=app]--> ... <!--/emn:foot-->
     <!--emn:support--> ... <!--/emn:support-->
 
 mode=app marks a web app (a SENO room, the Changes editor, the emulator): there the bar's links open in a new
@@ -24,17 +24,21 @@ SITE = "https://emnyeca.com"
 # Product repositories and the folders whose HTML carries markers. Build output is not listed: it is generated
 # from these sources.
 SOURCES = {
-    "emiuet-session-fm1": ["app/site"],
+    "emiuet-session-fm1": ["app/site", "keyboard"],
     "seno": ["site"],
     "changes-web-private": ["index.html", "site"],
     "emusicca": ["site"],
 }
 # The EUB menu, in the order of the EUB page's Softwares section. The colour is each product's own accent.
+# UNLISTED products have the footer but are not in the menu yet (a development preview the owner has not announced).
 PRODUCTS = {
     "emiuet-session-fm1": ("Emiuet Session for FM-1", "/eub/emiuet-session-fm1/", "#d8a756"),
     "emusicca": ("Emusicca", "/eub/emusicca/", "#86cdbf"),
     "changes": ("EUB Changes", "/eub/changes/", "#7c5cbf"),
     "seno": ("せーのっ！ SENO", "/eub/seno/", "#c98fa8"),
+}
+UNLISTED = {
+    "keyboard": ("Emiuet Session for Keyboard", "/eub/emiuet-session-keyboard/", "#3f647d"),
 }
 MARKER = re.compile(r"<!--emn:(bar|foot|support)((?:\s+[a-z]+=(?:\"[^\"]*\"|\S+?))*)\s*-->(.*?)<!--/emn:\1-->", re.S)
 
@@ -113,12 +117,14 @@ def bar(attrs):
 
 
 def foot(attrs):
-    name, _, colour = PRODUCTS[attrs["product"]]
-    extra = "".join(f'<a href="{escape(href)}">{escape(label)}</a>'
+    name, _, colour = {**PRODUCTS, **UNLISTED}[attrs["product"]]
+    # mode=app: as in the bar, every link opens in a new tab, so leaving never ends what is playing
+    new = ' target="_blank" rel="noopener"' if attrs.get("mode") == "app" else ""
+    extra = "".join(f'<a href="{escape(href)}"{new}>{escape(label)}</a>'
                     for label, href in (item.split("|", 1) for item in attrs.get("extra", "").split(";") if item))
     return (f'<footer class="emn-foot"><span class="emn-product" style="--c:{colour}"><span class="emn-dot" aria-hidden="true"></span>{escape(name)}</span>'
-            f'<nav aria-label="{escape(name)}">{extra}<a href="{SITE}/eub/">EUB</a><a href="{SITE}/contact/">Contact</a>'
-            f'<a href="{SITE}/privacy-policy/">Privacy Policy</a><a href="https://www.patreon.com/Emnyeca" target="_blank" rel="noopener">Patreon</a></nav>'
+            f'<nav aria-label="{escape(name)}">{extra}<a href="{SITE}/eub/"{new}>EUB</a><a href="{SITE}/contact/"{new}>Contact</a>'
+            f'<a href="{SITE}/privacy-policy/"{new}>Privacy Policy</a><a href="https://www.patreon.com/Emnyeca" target="_blank" rel="noopener">Patreon</a></nav>'
             f'<small>© <span data-emn-year>2026</span> Emnyeca. All Rights Reserved.</small></footer>')
 
 
