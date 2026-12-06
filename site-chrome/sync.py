@@ -30,15 +30,16 @@ SOURCES = {
     "emusicca": ["site"],
 }
 # The EUB menu, in the order of the EUB page's Softwares section. The colour is each product's own accent.
-# UNLISTED products have the footer but are not in the menu yet (a development preview the owner has not announced).
+# UNLISTED products have the footer but no menu entry of their own: the Keyboard is part of Emiuet Session, reached
+# from its pages.
 PRODUCTS = {
-    "emiuet-session-fm1": ("Emiuet Session for FM-1", "/eub/emiuet-session-fm1/", "#d8a756"),
+    "emiuet-session": ("Emiuet Session", "/eub/emiuet-session/", "#d8a756"),
     "emusicca": ("Emusicca", "/eub/emusicca/", "#86cdbf"),
     "changes": ("EUB Changes", "/eub/changes/", "#7c5cbf"),
     "seno": ("せーのっ！ SENO", "/eub/seno/", "#c98fa8"),
 }
 UNLISTED = {
-    "keyboard": ("Emiuet Session for Keyboard", "/eub/emiuet-session-keyboard/", "#3f647d"),
+    "keyboard": ("Emiuet Session for Keyboard", "/eub/emiuet-session/keyboard/", "#3f647d"),
 }
 MARKER = re.compile(r"<!--emn:(bar|foot|support)((?:\s+[a-z]+=(?:\"[^\"]*\"|\S+?))*)\s*-->(.*?)<!--/emn:\1-->", re.S)
 
