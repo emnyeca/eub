@@ -28,10 +28,11 @@ SOURCES = {
     "seno": ["site"],
     "changes-web-private": ["index.html", "site"],
     "emusicca": ["site"],
+    "ireal-musicxml-converter": ["index.html"],
 }
 # The EUB menu, in the order of the EUB page's Softwares section. The colour is each product's own accent.
 # UNLISTED products have the footer but no menu entry of their own: the Keyboard is part of Emiuet Session, reached
-# from its pages.
+# from its pages, and the iReal Pro converter is a tool reached from EUB Changes.
 PRODUCTS = {
     "emiuet-session": ("Emiuet Session", "/eub/emiuet-session/", "#d8a756"),
     "emusicca": ("Emusicca", "/eub/emusicca/", "#86cdbf"),
@@ -40,6 +41,7 @@ PRODUCTS = {
 }
 UNLISTED = {
     "keyboard": ("Emiuet Session for Keyboard", "/eub/emiuet-session/keyboard/", "#3f647d"),
+    "ireal": ("iReal Pro to MusicXML Converter", "/tools/ireal-musicxml/", "#25485f"),
 }
 MARKER = re.compile(r"<!--emn:(bar|foot|support)((?:\s+[a-z]+=(?:\"[^\"]*\"|\S+?))*)\s*-->(.*?)<!--/emn:\1-->", re.S)
 
